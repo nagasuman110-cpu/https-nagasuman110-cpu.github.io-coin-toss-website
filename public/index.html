@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messaging App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login/Register Screen -->
+        <div id="authScreen" class="screen auth-screen">
+            <div class="auth-box">
+                <h1>💬 Messaging App</h1>
+                <input 
+                    type="text" 
+                    id="usernameInput" 
+                    placeholder="Enter your username" 
+                    autocomplete="off"
+                >
+                <button id="joinBtn" onclick="joinChat()">Join Chat</button>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chatScreen" class="screen chat-screen hidden">
+            <div class="chat-container">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <h2>Users Online</h2>
+                        <span id="userCount" class="badge">0</span>
+                    </div>
+                    <div id="usersList" class="users-list"></div>
+                </div>
+
+                <!-- Main Chat Area -->
+                <div class="chat-main">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="header-info">
+                            <h2 id="chatTitle">Welcome</h2>
+                            <span id="onlineStatus" class="status online">●</span>
+                        </div>
+                        <button id="leaveBtn" onclick="leaveChat()" class="btn-leave">Leave</button>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="messagesArea" class="messages-area">
+                        <div class="message-placeholder">
+                            <p>👋 Welcome to the Messaging App!</p>
+                            <p>Start chatting by typing a message below.</p>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div id="typingIndicator" class="typing-indicator hidden">
+                        <span></span><span></span><span></span>
+                        <p>Someone is typing...</p>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-area">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Type a message..." 
+                            autocomplete="off"
+                        >
+                        <button id="sendBtn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>
